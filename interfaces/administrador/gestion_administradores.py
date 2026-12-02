@@ -3,11 +3,15 @@ from tkinter import ttk
 from PIL import Image, ImageTk
 from recursos.estilos import *
 from interfaces.comunes.registro_usuario import mostrar_registro_usuario
+from servicios.autorizacion import es_admin_general
 import json, os
 
 RUTA_USUARIOS = os.path.join("datos", "usuarios.json")
 
 def mostrar_gestion_administradores(usuario_actual, ventana):
+    if not es_admin_general(usuario_actual):
+        raise PermissionError("Solo el administrador general puede gestionar administradores.")
+
     for widget in ventana.winfo_children():
         widget.destroy()
 
@@ -131,7 +135,8 @@ def mostrar_gestion_administradores(usuario_actual, ventana):
             tipo_usuario="admin",
             titulo="Crear nuevo administrador",
             mensaje_exito="Administrador creado con éxito.",
-            ventana=ventana  # se espera que mostrar_registro_usuario lo acepte
+            ventana=ventana,
+            usuario_actual=usuario_actual
         )
 
     def volver_al_menu_admin():

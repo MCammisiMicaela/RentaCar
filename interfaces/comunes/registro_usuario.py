@@ -7,6 +7,7 @@ from servicios.gestion_usuarios import cargar_usuarios, guardar_usuarios
 from clases.cliente import Cliente
 from clases.administrador import Administrador
 from servicios.seguridad import crear_hash_contrasena
+from servicios.autorizacion import es_admin_general
 
 def construir_formulario_usuario(ventana, y_inicial=150):
     """
@@ -41,6 +42,9 @@ def construir_formulario_usuario(ventana, y_inicial=150):
     return campos
 
 def mostrar_registro_usuario(tipo_usuario="cliente", titulo="Registro de usuario", mensaje_exito="Cuenta creada correctamente.", ventana=None, usuario_actual=None):
+    if tipo_usuario == "admin" and not es_admin_general(usuario_actual):
+        raise PermissionError("Solo el administrador general puede registrar administradores.")
+
     for widget in ventana.winfo_children():
         widget.destroy()
     
@@ -68,6 +72,9 @@ def mostrar_registro_usuario(tipo_usuario="cliente", titulo="Registro de usuario
     mensaje_label.place(x=400, y=480)
 
     def registrar_usuario():
+        if tipo_usuario == "admin" and not es_admin_general(usuario_actual):
+            raise PermissionError("No tenés permisos para crear administradores.")
+
         from interfaces.comunes.login import mostrar_login
         datos = {}
         for clave, campo in campos.items():

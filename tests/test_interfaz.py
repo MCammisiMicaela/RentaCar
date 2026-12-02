@@ -162,6 +162,12 @@ def main():
                 actualizar(raiz)
                 assert "Gestión de autos" in raiz.title()
                 assert etiquetado(raiz, "No se encontraron autos")
+                volver = boton(raiz, "Volver al menú")
+                margen_izq = volver.winfo_rootx() - raiz.winfo_rootx()
+                assert margen_izq >= 0
+                assert (
+                    margen_izq + volver.winfo_width() <= raiz.winfo_width() - 8
+                ), "El botón Volver al menú se corta en el borde derecho"
                 capturar_pantalla(raiz, "03-autos-vacios")
                 boton(raiz, "Volver al menú").invoke()
                 actualizar(raiz)
@@ -219,6 +225,17 @@ def main():
                 assert "Alquiler de autos" in raiz.title()
                 boton(raiz, "Mis reservas")
                 boton(raiz, "Buscar")
+                cerrar = boton(raiz, "Cerrar sesión")
+                titulos = [
+                    w for w in widgets(raiz)
+                    if isinstance(w, tk.Label)
+                    and str(w.cget("text")).startswith("Seleccioná entrega")
+                ]
+                assert len(titulos) == 1
+                assert (
+                    titulos[0].winfo_rootx() + titulos[0].winfo_width()
+                    <= cerrar.winfo_rootx() - 8
+                ), "El título del calendario se superpone con Cerrar sesión"
                 capturar_pantalla(raiz, "06-menu-cliente")
                 assert not any(
                     w.cget("text") == "Administradores"

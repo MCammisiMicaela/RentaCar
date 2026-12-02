@@ -172,7 +172,7 @@ def mostrar_gestion_autos(usuario_actual, ventana):
 
     # Botones principales
     tk.Button(ventana, text="Agregar", command=lambda: mostrar_formulario_auto(usuario_actual, ventana, modo="alta"), **CONFIG_BOTON_FORMULARIO).place(x=600, y=180)
-    tk.Button(ventana, text="Volver al menú", command=lambda: volver_al_menu_admin(usuario_actual, ventana), **CONFIG_BOTON_FORMULARIO).place(x=650, y=550)
+    tk.Button(ventana, text="Volver al menú", command=lambda: volver_al_menu_admin(usuario_actual, ventana), **CONFIG_BOTON_FORMULARIO).place(x=575, y=550)
 
     # Carga inicial de autos
     cargar_lista_autos()

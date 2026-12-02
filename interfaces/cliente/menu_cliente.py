@@ -86,7 +86,7 @@ def mostrar_menu_cliente(usuario_actual, ventana):
     # Selección de fechas.
     tk.Label(
         ventana,
-        text="Seleccioná las fechas de entrega y devolución:",
+        text="Seleccioná entrega y devolución:",
         **CONFIG_LABEL_TITULO
     ).place(x=30, y=300)
 

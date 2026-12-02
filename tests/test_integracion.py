@@ -38,6 +38,44 @@ def test_passwords():
     fixture_workspace(test)
 
 
+def test_admin_permissions():
+    from types import SimpleNamespace
+    from servicios.autorizacion import es_admin_general
+
+    general = SimpleNamespace(usuario="admin_general", tipo="admin", bloqueado=False)
+    secundario = SimpleNamespace(usuario="admin_secundario", tipo="admin", bloqueado=False)
+    cliente = SimpleNamespace(usuario="cliente", tipo="cliente", bloqueado=False)
+    bloqueado = SimpleNamespace(usuario="admin_general", tipo="admin", bloqueado=True)
+
+    assert es_admin_general(general)
+    for usuario in (None, secundario, cliente, bloqueado):
+        assert not es_admin_general(usuario)
+
+    # Probar que las pantallas rechazan usuarios no autorizados antes de crear widgets.
+    from interfaces.administrador.gestion_administradores import mostrar_gestion_administradores
+    from interfaces.comunes.registro_usuario import mostrar_registro_usuario
+
+    class VentanaSinInterfaz:
+        def winfo_children(self):
+            raise AssertionError("No se debe abrir la interfaz sin autorización")
+
+    ventana = VentanaSinInterfaz()
+    for usuario in (None, secundario, cliente, bloqueado):
+        try:
+            mostrar_gestion_administradores(usuario, ventana)
+            assert False, "Un usuario sin permisos pudo abrir la gestión de administradores"
+        except PermissionError:
+            pass
+
+        try:
+            mostrar_registro_usuario(
+                tipo_usuario="admin", ventana=ventana, usuario_actual=usuario
+            )
+            assert False, "Un usuario sin permisos pudo abrir el alta de administrador"
+        except PermissionError:
+            pass
+
+
 def test_old_autos():
     def go():
         old={'AAA001':{'patente':'AAA001','marca':'Ford','modelo':'K','categoria':'Chico','caracteristica':'5 puertas','pasajeros':4,'color':'azul','precio_por_dia':10000,'foto':'auto.png','bloqueado':False,'disponibilidad':[]}}
@@ -129,7 +167,7 @@ def test_ui_imports_without_assets_or_data():
     fixture_workspace(go)
 
 if __name__=='__main__':
- for f in [test_passwords,test_old_autos,test_booking,test_legacy_reservation,test_invalid_json,test_ui_imports_without_assets_or_data]:
+ for f in [test_passwords,test_old_autos,test_booking,test_legacy_reservation,test_invalid_json,test_ui_imports_without_assets_or_data,test_admin_permissions]:
   try:f();print('OK',f.__name__)
   except Exception as e:
    import traceback;traceback.print_exc();print('FAIL',f.__name__);raise

@@ -43,7 +43,7 @@ def boton(raiz, texto):
 
 
 def entradas(raiz):
-    return [w for w in widgets(raiz) if isinstance(w, tk.Entry)]
+    return [w for w in widgets(raiz) if isinstance(w, tk.Entry) and not isinstance(w, DateEntry)]
 
 
 def etiquetado(raiz, fragmento):

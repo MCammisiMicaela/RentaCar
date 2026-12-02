@@ -64,6 +64,7 @@ Cada cliente puede consultar sus reservas, revisar fechas y estados, y puntuar c
 - Registro e inicio de sesión de clientes.
 - Accesos diferenciados para clientes, administradores y administrador general.
 - Verificación explícita del administrador general activo antes de acceder a la gestión o al registro de administradores.
+- Control de acceso para administradores activos en el menú, la gestión de clientes y vehículos, el historial y el formulario de autos; se comprueba el rol antes de abrir las pantallas.
 - Gestión de clientes y administradores desde sus respectivos paneles.
 - Consulta y actualización de datos personales.
 - Cambio de contraseña con verificación de la contraseña actual.

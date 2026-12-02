@@ -2,11 +2,15 @@ import tkinter as tk
 from tkinter import ttk
 from PIL import Image, ImageTk
 from recursos.estilos import *
+from servicios.autorizacion import es_administrador_activo
 import json, os
 
 RUTA_USUARIOS = os.path.join("datos", "usuarios.json")
 
 def mostrar_gestion_clientes(usuario_actual, ventana):
+    if not es_administrador_activo(usuario_actual):
+        raise PermissionError("Solo un administrador activo puede acceder a esta sección.")
+
     for widget in ventana.winfo_children():
         widget.destroy()
 

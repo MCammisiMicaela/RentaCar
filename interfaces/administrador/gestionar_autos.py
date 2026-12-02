@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import messagebox
 from PIL import Image, ImageTk
 from recursos.estilos import *
+from servicios.autorizacion import es_administrador_activo
 from servicios.gestion_autos import cargar_autos, guardar_autos, buscar_auto_por_patente
 from interfaces.administrador.formulario_auto import mostrar_formulario_auto
 from servicios.persistencia import cargar_json
@@ -25,6 +26,9 @@ def cargar_imagen_auto(nombre_archivo, ancho=100, alto=70):
 
 # Muestra la interfaz de gestión de autos para el administrador
 def mostrar_gestion_autos(usuario_actual, ventana):
+    if not es_administrador_activo(usuario_actual):
+        raise PermissionError("Solo un administrador activo puede acceder a esta sección.")
+
     # Limpia la ventana actual
     for widget in ventana.winfo_children():
         widget.destroy()

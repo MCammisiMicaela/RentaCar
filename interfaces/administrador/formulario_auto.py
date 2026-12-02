@@ -5,6 +5,7 @@ import shutil
 from uuid import uuid4
 from PIL import Image, ImageTk
 from recursos.estilos import *
+from servicios.autorizacion import es_administrador_activo
 from tkcalendar import Calendar
 from datetime import datetime, timedelta, date
 from servicios.gestion_autos import cargar_autos, guardar_autos, buscar_auto_por_patente
@@ -14,6 +15,9 @@ import os
 
 # Muestra el formulario para alta o edición de autos
 def mostrar_formulario_auto(usuario_actual, ventana, modo="edicion", auto_a_editar=None):
+    if not es_administrador_activo(usuario_actual):
+        raise PermissionError("Solo un administrador activo puede acceder a esta sección.")
+
     # Limpia la ventana actual
     for widget in ventana.winfo_children():
         widget.destroy()

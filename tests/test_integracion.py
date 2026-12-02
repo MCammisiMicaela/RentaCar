@@ -38,6 +38,50 @@ def test_passwords():
     fixture_workspace(test)
 
 
+def test_admin_views_permissions():
+    from types import SimpleNamespace
+    from servicios.autorizacion import es_administrador_activo, es_admin_general
+    from interfaces.administrador.menu_admin import mostrar_menu_admin
+    from interfaces.administrador.gestionar_clientes import mostrar_gestion_clientes
+    from interfaces.administrador.gestionar_autos import mostrar_gestion_autos
+    from interfaces.administrador.formulario_auto import mostrar_formulario_auto
+    from interfaces.administrador.historial_reservas import mostrar_historial_admin
+
+    general = SimpleNamespace(usuario="admin_general", tipo="admin", bloqueado=False)
+    admin = SimpleNamespace(usuario="admin_secundario", tipo="admin", bloqueado=False)
+    cliente = SimpleNamespace(usuario="cliente", tipo="cliente", bloqueado=False)
+    bloqueado = SimpleNamespace(usuario="admin_general", tipo="admin", bloqueado=True)
+    incompleto = SimpleNamespace(usuario="admin_secundario", tipo="admin")
+
+    assert es_administrador_activo(general)
+    assert es_administrador_activo(admin)
+    assert es_admin_general(general)
+    assert not es_admin_general(admin)
+    for usuario in (None, cliente, bloqueado, incompleto):
+        assert not es_administrador_activo(usuario)
+        assert not es_admin_general(usuario)
+
+    class VentanaSinInterfaz:
+        def winfo_children(self):
+            raise AssertionError("No se debe abrir la interfaz sin autorización")
+
+    ventana = VentanaSinInterfaz()
+    vistas_administrativas = (
+        mostrar_menu_admin,
+        mostrar_gestion_clientes,
+        mostrar_gestion_autos,
+        mostrar_formulario_auto,
+        mostrar_historial_admin
+    )
+    for vista in vistas_administrativas:
+        for usuario in (None, cliente, bloqueado, incompleto):
+            try:
+                vista(usuario, ventana)
+                assert False, f"{vista.__name__} permitió acceso no autorizado"
+            except PermissionError:
+                pass
+
+
 def test_admin_permissions():
     from types import SimpleNamespace
     from servicios.autorizacion import es_admin_general
@@ -167,7 +211,7 @@ def test_ui_imports_without_assets_or_data():
     fixture_workspace(go)
 
 if __name__=='__main__':
- for f in [test_passwords,test_old_autos,test_booking,test_legacy_reservation,test_invalid_json,test_ui_imports_without_assets_or_data,test_admin_permissions]:
+ for f in [test_passwords,test_old_autos,test_booking,test_legacy_reservation,test_invalid_json,test_ui_imports_without_assets_or_data,test_admin_permissions,test_admin_views_permissions]:
   try:f();print('OK',f.__name__)
   except Exception as e:
    import traceback;traceback.print_exc();print('FAIL',f.__name__);raise

@@ -3,6 +3,7 @@ import tkinter as tk
 from PIL import Image, ImageTk
 
 from recursos.estilos import *
+from servicios.autorizacion import es_administrador_activo, es_admin_general
 
 from interfaces.administrador.gestion_administradores import mostrar_gestion_administradores
 from interfaces.administrador.gestionar_clientes import mostrar_gestion_clientes
@@ -16,6 +17,9 @@ def mostrar_menu_admin(usuario_actual, ventana):
     Muestra el menú principal del administrador y permite
     acceder a las funcionalidades de gestión del sistema.
     """
+
+    if not es_administrador_activo(usuario_actual):
+        raise PermissionError("Solo un administrador activo puede acceder a esta sección.")
 
     # Limpiar la ventana anterior.
     for widget in ventana.winfo_children():
@@ -63,7 +67,7 @@ def mostrar_menu_admin(usuario_actual, ventana):
     ]
 
     # Solo el administrador general puede gestionar administradores.
-    if usuario_actual.usuario == "admin_general":
+    if es_admin_general(usuario_actual):
         botones_izquierda.insert(
             1,
             (

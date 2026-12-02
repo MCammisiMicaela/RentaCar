@@ -2,6 +2,7 @@ import tkinter as tk
 from PIL import Image, ImageTk
 from datetime import datetime
 from recursos.estilos import *
+from servicios.autorizacion import es_administrador_activo
 from servicios.gestion_reservas import cargar_reservas
 from servicios.gestion_autos import cargar_autos
 from servicios.persistencia import cargar_json, guardar_json
@@ -23,6 +24,9 @@ def cargar_imagen_auto(nombre_archivo, ancho=100, alto=70):
 
 
 def mostrar_historial_admin(usuario_actual, ventana):
+    if not es_administrador_activo(usuario_actual):
+        raise PermissionError("Solo un administrador activo puede acceder a esta sección.")
+
     from interfaces.administrador.menu_admin import mostrar_menu_admin
 
     for widget in ventana.winfo_children():

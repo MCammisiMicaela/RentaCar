@@ -28,3 +28,11 @@ jobs:
 
       - name: Probar pantallas reales con datos ficticios
         run: xvfb-run -a python tests/test_interfaz.py
+
+      - name: Publicar capturas de la interfaz
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas-rentacar-qa
+          path: qa_artifacts/*.png
+          if-no-files-found: warn

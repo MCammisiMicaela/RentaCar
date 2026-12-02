@@ -14,6 +14,7 @@ import tkinter as tk
 from datetime import date
 
 from tkcalendar import DateEntry
+from PIL import ImageGrab
 
 BASE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BASE))
@@ -90,6 +91,18 @@ def iniciar_sesion(raiz, usuario, password):
     actualizar(raiz)
 
 
+def capturar_pantalla(raiz, nombre):
+    """Guarda una captura de la ventana real dibujada por Tkinter."""
+    actualizar(raiz)
+    destino = BASE / "qa_artifacts"
+    destino.mkdir(exist_ok=True)
+    x, y = raiz.winfo_rootx(), raiz.winfo_rooty()
+    ancho, alto = raiz.winfo_width(), raiz.winfo_height()
+    assert ancho >= 600 and alto >= 500, "Ventana demasiado pequeña"
+    ImageGrab.grab(bbox=(x, y, x + ancho, y + alto)).save(destino / f"{nombre}.png")
+    print(f"CAPTURA: {nombre}.png", flush=True)
+
+
 def ejecutar(nombre, accion):
     try:
         accion()
@@ -129,6 +142,7 @@ def main():
                 )
             )
 
+            capturar_pantalla(raiz, "01-login-error")
             ejecutar(
                 "ingreso correcto como administrador general",
                 lambda: (
@@ -142,11 +156,13 @@ def main():
                 )
             )
 
+            capturar_pantalla(raiz, "02-menu-admin")
             def validar_autos():
                 boton(raiz, "Gestión de autos").invoke()
                 actualizar(raiz)
                 assert "Gestión de autos" in raiz.title()
                 assert etiquetado(raiz, "No se encontraron autos")
+                capturar_pantalla(raiz, "03-autos-vacios")
                 boton(raiz, "Volver al menú").invoke()
                 actualizar(raiz)
                 assert "administrativo" in raiz.title().lower()
@@ -172,6 +188,7 @@ def main():
                 assert verificar_contrasena(
                     SECOND_ADMIN_PASSWORD, nuevo["contraseña"]
                 )
+                capturar_pantalla(raiz, "04-registro-admin")
             ejecutar("alta de administrador desde el panel", alta_administrador)
             raiz.destroy()
             raiz = None
@@ -191,6 +208,7 @@ def main():
                 nuevo = datos["clienteprueba"]
                 assert nuevo["tipo"] == "cliente"
                 assert verificar_contrasena(CLIENT_PASSWORD, nuevo["contraseña"])
+                capturar_pantalla(raiz, "05-registro-cliente")
             ejecutar("registro de cliente con contraseña protegida", alta_cliente)
             raiz.destroy()
             raiz = None
@@ -201,6 +219,7 @@ def main():
                 assert "Alquiler de autos" in raiz.title()
                 boton(raiz, "Mis reservas")
                 boton(raiz, "Buscar")
+                capturar_pantalla(raiz, "06-menu-cliente")
                 assert not any(
                     w.cget("text") == "Administradores"
                     for w in widgets(raiz)

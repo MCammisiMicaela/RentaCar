@@ -168,7 +168,7 @@ Los archivos JSON se almacenan localmente en `datos/` y no se incluyen en el rep
 
 ## Pruebas
 
-El proyecto cuenta con pruebas de integración que abarcan autenticación, compatibilidad de vehículos y reservas, creación y cancelación de reservas, persistencia y carga de interfaces.
+El proyecto cuenta con pruebas de integración que abarcan autenticación, compatibilidad de vehículos y reservas, creación y cancelación de reservas, persistencia y carga de interfaces. Las pruebas también se ejecutan automáticamente mediante [GitHub Actions](https://github.com/MCammisiMicaela/RentaCar/actions/workflows/pruebas.yml) en Windows con Python 3.12 al publicar cambios o crear una solicitud de incorporación.
 
 ```bash
 python tests/test_integracion.py

@@ -178,6 +178,10 @@ python tests/test_integracion.py
 
 Las pruebas automatizadas se complementan con una [guía de verificación manual](docs/PRUEBAS_MANUALES.md) para revisar las pantallas, los roles y la persistencia en una computadora real. Los casos de esa guía están pendientes hasta su ejecución y registro.
 
+### Evidencia de interfaz
+
+Los [recorridos gráficos de Tkinter](docs/REPORTE_QA_INTERFAZ.md) verificaron **9 escenarios de interfaz** en una pantalla virtual, con capturas revisadas y correcciones visuales documentadas. La inspección manual final en Windows permanece pendiente.
+
 ## Sobre el proyecto
 
 Desarrollé RentaCar como una aplicación práctica para integrar conocimientos de **Python, POO, diseño de interfaces, validaciones, persistencia de datos y lógica de negocio**. Comencé con el circuito de alquiler y calificaciones y posteriormente mejoré la organización del código y la seguridad de autenticación.

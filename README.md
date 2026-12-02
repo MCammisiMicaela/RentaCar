@@ -63,6 +63,7 @@ Cada cliente puede consultar sus reservas, revisar fechas y estados, y puntuar c
 
 - Registro e inicio de sesión de clientes.
 - Accesos diferenciados para clientes, administradores y administrador general.
+- Verificación explícita del administrador general activo antes de acceder a la gestión o al registro de administradores.
 - Gestión de clientes y administradores desde sus respectivos paneles.
 - Consulta y actualización de datos personales.
 - Cambio de contraseña con verificación de la contraseña actual.

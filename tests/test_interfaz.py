@@ -159,14 +159,14 @@ def main():
                 boton(raiz, "Agregar").invoke()
                 actualizar(raiz)
                 preparar_formulario(
-                    raiz, "admin_secundario", SECOND_ADMIN_PASSWORD
+                    raiz, "adminsecundario", SECOND_ADMIN_PASSWORD
                 )
                 boton(raiz, "Crear cuenta").invoke()
                 actualizar(raiz)
                 datos = json.loads(
                     (tmp / "datos" / "usuarios.json").read_text(encoding="utf-8")
                 )
-                nuevo = datos["admin_secundario"]
+                nuevo = datos["adminsecundario"]
                 assert nuevo["tipo"] == "admin"
                 assert nuevo["contraseña"] != SECOND_ADMIN_PASSWORD
                 assert verificar_contrasena(
@@ -182,13 +182,13 @@ def main():
                 actualizar(raiz)
                 boton(raiz, "Registrarse").invoke()
                 actualizar(raiz)
-                preparar_formulario(raiz, "cliente_prueba", CLIENT_PASSWORD)
+                preparar_formulario(raiz, "clienteprueba", CLIENT_PASSWORD)
                 boton(raiz, "Crear cuenta").invoke()
                 actualizar(raiz)
                 datos = json.loads(
                     (tmp / "datos" / "usuarios.json").read_text(encoding="utf-8")
                 )
-                nuevo = datos["cliente_prueba"]
+                nuevo = datos["clienteprueba"]
                 assert nuevo["tipo"] == "cliente"
                 assert verificar_contrasena(CLIENT_PASSWORD, nuevo["contraseña"])
             ejecutar("registro de cliente con contraseña protegida", alta_cliente)
@@ -197,7 +197,7 @@ def main():
 
             raiz = tk.Tk()
             def menu_cliente():
-                iniciar_sesion(raiz, "cliente_prueba", CLIENT_PASSWORD)
+                iniciar_sesion(raiz, "clienteprueba", CLIENT_PASSWORD)
                 assert "Alquiler de autos" in raiz.title()
                 boton(raiz, "Mis reservas")
                 boton(raiz, "Buscar")

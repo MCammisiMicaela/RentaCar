@@ -11,7 +11,8 @@ from pathlib import Path
 import sys
 import tempfile
 import tkinter as tk
-from datetime import date
+from datetime import date, timedelta
+import time
 
 from tkcalendar import DateEntry
 from PIL import ImageGrab
@@ -244,7 +245,57 @@ def main():
                 )
             ejecutar("ingreso y menú de cliente", menu_cliente)
 
-            print("RESULTADO: 6 recorridos de interfaz aprobados.", flush=True)
+            def verificar_fechas_sin_seleccionar():
+                boton(raiz, "Buscar").invoke()
+                actualizar(raiz)
+                assert etiquetado(raiz, "Seleccioná ambas fechas")
+                capturar_pantalla(raiz, "07-fechas-faltantes")
+            ejecutar("aviso al buscar sin elegir fechas", verificar_fechas_sin_seleccionar)
+
+            def historial_vacio():
+                boton(raiz, "Mis reservas").invoke()
+                actualizar(raiz)
+                assert raiz.title() == "Mis reservas"
+                # La interfaz carga el listado con after(100).
+                time.sleep(0.16)
+                actualizar(raiz)
+                assert etiquetado(raiz, "No hay reservas para mostrar.")
+                volver = boton(raiz, "Volver al menú")
+                assert (
+                    volver.winfo_rootx() - raiz.winfo_rootx()
+                    + volver.winfo_width() <= raiz.winfo_width()
+                ), "El botón Volver se corta en Mis reservas"
+                capturar_pantalla(raiz, "08-mis-reservas-vacias")
+                volver.invoke()
+                actualizar(raiz)
+                assert "Alquiler de autos" in raiz.title()
+            ejecutar("historial de reservas sin registros", historial_vacio)
+
+            def buscar_autos_sin_registros():
+                from servicios.gestion_usuarios import cargar_usuarios
+                from interfaces.cliente.buscar_auto import mostrar_buscar_autos
+
+                usuario = next(
+                    u for u in cargar_usuarios()
+                    if u.usuario == "clienteprueba"
+                )
+                inicio = date.today() + timedelta(days=1)
+                fin = inicio + timedelta(days=2)
+                mostrar_buscar_autos(usuario, raiz, inicio, fin)
+                actualizar(raiz)
+                assert raiz.title() == "Buscar autos"
+                volver = boton(raiz, "Volver al menú")
+                assert (
+                    volver.winfo_rootx() - raiz.winfo_rootx()
+                    + volver.winfo_width() <= raiz.winfo_width()
+                ), "El botón Volver se corta en Buscar autos"
+                capturar_pantalla(raiz, "09-buscador-autos-vacio")
+                volver.invoke()
+                actualizar(raiz)
+                assert "Alquiler de autos" in raiz.title()
+            ejecutar("buscador de autos sin registros", buscar_autos_sin_registros)
+
+            print("RESULTADO: 9 recorridos de interfaz aprobados.", flush=True)
 
         finally:
             if raiz is not None:

@@ -309,4 +309,4 @@ def mostrar_buscar_autos(usuario_actual, ventana, fecha_desde=None, fecha_hasta=
         from interfaces.cliente.menu_cliente import mostrar_menu_cliente
         mostrar_menu_cliente(usuario_actual, ventana)
 
-    tk.Button(ventana, text="Volver al menú", command=lambda: volver_al_menu_cliente(usuario_actual, ventana), **CONFIG_BOTON_FORMULARIO).place(x=650, y=550)
+    tk.Button(ventana, text="Volver al menú", command=lambda: volver_al_menu_cliente(usuario_actual, ventana), **CONFIG_BOTON_FORMULARIO).place(x=575, y=550)

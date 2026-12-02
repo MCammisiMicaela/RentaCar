@@ -149,7 +149,7 @@ def mostrar_mis_reservas(usuario_actual, ventana):
 
     ventana.after(100, lambda: mostrar_reservas(""))
 
-    tk.Button(ventana, text="Volver al menú", command=lambda: volver_al_menu_cliente(usuario_actual, ventana), **CONFIG_BOTON_FORMULARIO).place(x=650, y=550)
+    tk.Button(ventana, text="Volver al menú", command=lambda: volver_al_menu_cliente(usuario_actual, ventana), **CONFIG_BOTON_FORMULARIO).place(x=575, y=550)
 
 # Cancela una reserva activa y actualiza el historial
 def cancelar_reserva(reserva, ventana, usuario_actual):
